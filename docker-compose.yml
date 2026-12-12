@@ -359,7 +359,8 @@ services:
       - CONNECTOR_SCOPE=threatfox
       - CONNECTOR_TYPE=EXTERNAL_IMPORT
       - CONNECTOR_LOG_LEVEL=info
-      - THREATFOX_CSV_URL=https://threatfox.abuse.ch/export/csv/recent/
+      # One abuse.ch Auth-Key serves all abuse.ch feeds.
+      - THREATFOX_AUTH_KEY=${MALWAREBAZAAR_API_KEY}
       - THREATFOX_IMPORT_OFFLINE=true
       - THREATFOX_CREATE_INDICATORS=true
       - THREATFOX_DEFAULT_X_OPENCTI_SCORE=70
@@ -380,7 +381,8 @@ services:
       - CONNECTOR_NAME=Abuse.ch URLhaus
       - CONNECTOR_SCOPE=urlhaus
       - CONNECTOR_LOG_LEVEL=error
-      - URLHAUS_CSV_URL=https://urlhaus.abuse.ch/downloads/csv_recent/
+      # One abuse.ch Auth-Key serves all abuse.ch feeds.
+      - URLHAUS_AUTH_KEY=${MALWAREBAZAAR_API_KEY}
       - URLHAUS_DEFAULT_X_OPENCTI_SCORE=80 # Optional: Defaults to 80.
       - URLHAUS_IMPORT_OFFLINE=true
       - URLHAUS_THREATS_FROM_LABELS=true
