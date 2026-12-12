@@ -3,3 +3,4 @@
 docker-compose.dev.yml
 favicoin.png
 .DS_Store
+es-snapshots/
